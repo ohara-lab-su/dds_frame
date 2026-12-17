@@ -1,4 +1,5 @@
 """DDS経由で任意のPython制御オブジェクトを操作する透過クライアント。"""
+from typing import Optional
 import threading
 import time
 import uuid
@@ -29,7 +30,7 @@ class DeviceClient:
         invoke.__name__ = method
         return invoke
 
-    def call(self, method: str, *args, timeout: float | None = None, **kwargs):
+    def call(self, method: str, *args, timeout: Optional[float] = None, **kwargs):
         if self._closed:
             raise RuntimeError("DeviceClient is closed")
         if not method or method.startswith('_'):

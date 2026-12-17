@@ -1,7 +1,7 @@
 # dds_frame
 
-[![en](https://img.shields.io/badge/lang-en-red.svg)](https://github.com/ohara-lab-su/dds_frame/blob/main/README.md)
-[![ja](https://img.shields.io/badge/lang-ja-blue.svg)](https://github.com/ohara-lab-su/dds_frame/blob/main/README.ja.md)
+[![en](https://img.shields.io/badge/lang-en-red.svg)](README.md)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](README.ja.md)
 
 [![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Fdds_frame-181717?logo=github)](https://github.com/ohara-lab-su/dds_frame/)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/dds_frame/en/)
@@ -18,12 +18,24 @@ or impose a uniform device API. Device classes are independent of transport.
 - Transparent RPC with `DeviceServer`, `DeviceClient`, and `AsyncDeviceClient`.
 - Native DDS pub/sub with `Publisher` and `Subscriber`, independent of RPC.
 
+## Installation
+
+Python 3.10 or later is required. If the package is available on your index, run
+
 ```bash
-python -m pip install .
+pip install dds-frame
 ```
 
-Run examples as documented in [examples/README.md](examples/README.md). Design
-constraints: [docs/ja/design.md](docs/ja/design.md).
+[Source installation](https://ohara-lab-su.github.io/dds_frame/en/guide/install.html) ·
+[Examples](examples/README.md) · [Design](docs/en/design.md) ·
+[Changelog](CHANGELOG.md)
+
+## Timeouts
+
+`client.increment(2, timeout=1.0)` waits up to one second for a reply.
+With `timeout=None`, RPC uses the client setting, while
+`subscriber.receive()` waits indefinitely.
+See [timeout behavior](https://ohara-lab-su.github.io/dds_frame/en/compatibility.html).
 
 **Known limitations:** The wire IDL is not ROS 2 compatible. Strict exactly-once execution is not guaranteed. QoS
 configuration and generated device-specific `.pyi` stubs are not yet provided.
