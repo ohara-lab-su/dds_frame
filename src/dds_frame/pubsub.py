@@ -1,4 +1,5 @@
 """デバイスRPCとは独立したDDS Publish/Subscribe。"""
+from typing import Optional
 from collections import deque
 import time
 import uuid
@@ -23,7 +24,7 @@ class Subscriber:
         self._dp = participant(domain_id)
         self._reader = reader(self._dp, f'dds_frame/pubsub/{topic}')
         self._buffer = deque()
-    def receive(self, *, timeout: float | None = None):
+    def receive(self, *, timeout: Optional[float] = None):
         if timeout is not None and timeout < 0:
             raise ValueError('timeout must be non-negative')
         deadline = None if timeout is None else time.monotonic() + timeout
