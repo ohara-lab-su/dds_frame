@@ -7,4 +7,5 @@ from .errors import FrameError, RemoteError, RequestTimeout
 
 __all__ = ['DeviceClient', 'AsyncDeviceClient', 'DeviceServer', 'Publisher', 'Subscriber',
            'FrameError', 'RemoteError', 'RequestTimeout']
-__version__ = '0.0.2'
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
+from .version import __version__ as __version__
