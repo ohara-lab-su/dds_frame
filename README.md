@@ -39,3 +39,7 @@ See [timeout behavior](https://ohara-lab-su.github.io/dds_frame/en/compatibility
 
 **Known limitations:** The wire IDL is not ROS 2 compatible. Strict exactly-once execution is not guaranteed. QoS
 configuration and generated device-specific `.pyi` stubs are not yet provided.
+
+## Author
+
+K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)

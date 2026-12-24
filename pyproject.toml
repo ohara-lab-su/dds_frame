@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dds-frame"
-version = "0.0.3"
+version = "0.0.4"
 description = "DDS-native request/reply and publish/subscribe communication frame"
 readme = "README.md"
 requires-python = ">=3.10"
