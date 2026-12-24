@@ -43,3 +43,5 @@ configuration and generated device-specific `.pyi` stubs are not yet provided.
 ## Author
 
 K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
+
+K.OHARA (ohara@mat.shimane-u.ac.jp)
