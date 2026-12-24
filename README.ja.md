@@ -40,3 +40,7 @@ pip install dds-frame
 [タイムアウト時の注意点](https://ohara-lab-su.github.io/dds_frame/ja/compatibility.html)
 
 **既知の制約：** QoS設定の公開、ROS 2との相互運用、デバイス専用`.pyi`生成、厳密なexactly-once実行保証は提供していません。
+
+## 作者
+
+K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
