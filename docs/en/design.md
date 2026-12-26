@@ -1,6 +1,9 @@
 # Architecture
 
-The DDS DomainParticipant is the transport-level peer. Request/reply and pub/sub are layered over DDS topics. A device object must remain transport independent. DDS discovery is not arbitrary multi-hop routing.
+`dds_frame` provides remote device calls and data distribution over DDS topics.
+A DomainParticipant joins the DDS domain. The device class defines the same
+methods, arguments and results for local and remote use. DDS discovery alone
+does not provide multi-hop routing.
 
 
 ## Current limitations
