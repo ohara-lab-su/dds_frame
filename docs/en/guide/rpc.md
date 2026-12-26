@@ -19,6 +19,11 @@ The client connects to `counter` with a ten-second timeout.
 reads that value without changing it. With a fresh server and one client,
 the example prints 2 twice. The counter persists while the server runs.
 
+The generic call is `DeviceClient.call(method, *args, timeout=None, **kwargs)`.
+For example, `client.call("read", timeout=2)` waits up to two seconds for the
+same value as `client.read()`. The request and reply travel on separate topics.
+The server sends exception details without transferring a Python exception class.
+
 Use one server per name and domain. To expose just these two methods,
 pass `allowed_methods={"increment", "read"}` to `DeviceServer`. If omitted,
 all public callables are available. Arguments and results must be

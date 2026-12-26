@@ -13,6 +13,11 @@ Start the writer in another terminal.
 python examples/publisher.py
 ```
 
+Create a `Subscriber(topic)` and keep it listening with
+`subscriber.receive(timeout=2)` for a two-second wait per sample.
+In the writer process, create a `Publisher(topic)` once and call
+`publisher.publish(value)` for each update.
+
 Both use `counter/state` in the default domain. The DDS topic name is
 `dds_frame/pubsub/counter/state`. The publisher sends a dictionary once
 per second, from `{"value": 0}` through `{"value": 9}`. The subscriber prints
