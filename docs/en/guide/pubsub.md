@@ -1,3 +1,25 @@
-# Pubsub
+# Publish/Subscribe
 
-This is an experimental API. See the Python source and the Japanese documentation for the current interface.
+The experimental Publish/Subscribe interface sends values to all matching
+subscribers. Start the reader first in one terminal.
+
+```bash
+python examples/subscriber.py
+```
+
+Start the writer in another terminal.
+
+```bash
+python examples/publisher.py
+```
+
+Both use `counter/state` in the default domain. The DDS topic name is
+`dds_frame/pubsub/counter/state`. The publisher sends a dictionary once
+per second, from `{"value": 0}` through `{"value": 9}`. The subscriber prints
+each received value and continues waiting after the publisher exits.
+
+`Subscriber.receive()` waits indefinitely. Specify a timeout in seconds
+to bound the wait. Zero polls immediately. If no value is available by
+the deadline, the call raises `TimeoutError`. The interface does not expose
+detailed QoS settings. A late subscriber may miss earlier samples. Check
+deadline, reliability and durability requirements for real-time use.

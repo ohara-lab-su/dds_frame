@@ -9,6 +9,11 @@
 
 DDSネイティブの分散通信フレームです。ROS 2には依存しません。RPCとPublish/Subscribeを提供します。DDSのParticipantは対等であり、サーバー間通信も実現できます。
 
+操作の結果を呼び出し元で受け取る場合は RPC を使います。
+例えば `client.increment(2)` は加算後のカウンターの値を返します。
+複数の参加者に状態の変化を配信する場合は Publish/Subscribe を使います。
+同じ DDS ドメインで両方を独立に利用できます。
+
 ```{toctree}
 :maxdepth: 2
 :caption: 目次
